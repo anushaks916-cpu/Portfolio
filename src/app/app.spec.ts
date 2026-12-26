@@ -43,6 +43,13 @@ describe('App', () => {
     expect(PROJECT_SCREENS[work.hover].name).toBe('EPS');
   });
 
+  it('links a project to its live site in a new tab', () => {
+    const links = [...page.querySelectorAll<HTMLAnchorElement>('a.project')];
+    expect(links.map((link) => link.href)).toEqual(['https://snapcompare.onrender.com/']);
+    expect(links[0].textContent).toContain('SnapCompare');
+    expect(links[0].target).toBe('_blank');
+  });
+
   it('opens a new Gmail message from the email button', () => {
     const link = page.querySelector<HTMLAnchorElement>('#contact .button')!;
     const url = new URL(link.href);

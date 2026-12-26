@@ -47,6 +47,17 @@
   line-height: 1.33;
 }
 
+.arrow {
+  width: 14px;
+  height: 14px;
+  margin-left: 4px;
+  transition: transform 0.4s var(--ease);
+}
+
+.project:hover .arrow {
+  transform: translate(3px, -3px);
+}
+
 .client {
   font-size: 15px;
 }

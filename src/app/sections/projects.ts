@@ -1,3 +1,4 @@
+import { NgTemplateOutlet } from '@angular/common';
 import { Component, effect, signal } from '@angular/core';
 import { PROJECTS } from '../core/portfolio.data';
 import { Reveal } from '../core/reveal';
@@ -5,7 +6,7 @@ import { work } from '../desk/desk-state';
 
 @Component({
   selector: 'app-projects',
-  imports: [Reveal],
+  imports: [NgTemplateOutlet, Reveal],
   templateUrl: './projects.html',
   styleUrl: './projects.scss',
 })

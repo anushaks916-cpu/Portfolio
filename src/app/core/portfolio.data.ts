@@ -42,6 +42,8 @@ export interface Project {
   summary: string;
   /** Dot beside the project while it is on the laptop. */
   color: string;
+  /** Live site. Clicking the project opens it in a new tab. */
+  url?: string;
 }
 
 export const PROJECTS: readonly Project[] = [
@@ -51,6 +53,7 @@ export const PROJECTS: readonly Project[] = [
     client: 'Personal',
     summary: 'AI-powered price comparison · Angular, Node.js',
     color: '#5fd4c4',
+    url: 'https://snapcompare.onrender.com/',
   },
   {
     id: 'aims-manager',
