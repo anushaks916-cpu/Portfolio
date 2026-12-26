@@ -1,0 +1,7 @@
+{
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "framework": "angular",
+  "installCommand": "npm ci",
+  "buildCommand": "npx ng test --watch=false && npx ng build",
+  "outputDirectory": "dist/resume/browser"
+}
