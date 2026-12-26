@@ -1,0 +1,30 @@
+<section id="projects" class="section section--right" aria-labelledby="projects-title">
+  <div class="copy">
+    <p class="eyebrow" appReveal>Projects</p>
+    <h2 id="projects-title" class="title lines" appReveal="lines">
+      <span><span>Things I’ve shipped</span></span>
+    </h2>
+    <ol class="rows">
+      @for (project of projects; track project.id) {
+        <li>
+          <button
+            type="button"
+            class="project"
+            [style.--swatch]="project.color"
+            [class.project--active]="$index === active()"
+            [attr.aria-pressed]="$index === active()"
+            (mouseenter)="active.set($index)"
+            (focus)="active.set($index)"
+            (click)="active.set($index)"
+          >
+            <span class="number">0{{ $index + 1 }}</span>
+            <span class="name">{{ project.name }}</span>
+            <span class="client">{{ project.client }}</span>
+            <span class="summary">{{ project.summary }}</span>
+          </button>
+        </li>
+      }
+    </ol>
+    <p class="hint">Point at a project to load it on the laptop.</p>
+  </div>
+</section>

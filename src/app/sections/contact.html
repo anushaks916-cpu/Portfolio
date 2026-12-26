@@ -1,0 +1,24 @@
+<section id="contact" class="section section--contact" aria-labelledby="contact-title">
+  <div class="copy">
+    <h2 id="contact-title" class="display lines" appReveal="lines">
+      <span><span>Let’s build</span></span> <span><span>something that moves</span></span>
+    </h2>
+    <div appReveal [revealDelay]="0.2">
+      <a class="button" [href]="emailLink" [attr.target]="touch ? null : '_blank'" rel="noopener">
+        {{ profile.email }}
+        <svg class="arrow" viewBox="0 0 12 12" aria-hidden="true">
+          <path d="M2 10 10 2M3.5 2H10v6.5" />
+        </svg>
+      </a>
+      <ul class="links">
+        <li><a [href]="profile.linkedIn" target="_blank" rel="noopener">LinkedIn</a></li>
+        <li><a [href]="profile.resume" target="_blank" rel="noopener">Resume</a></li>
+      </ul>
+    </div>
+  </div>
+  <footer>
+    <p>© 2026 {{ profile.name }}</p>
+    <p>Built with Angular, WebGL, GSAP and Lenis</p>
+    <a href="#start">Back to top ↑</a>
+  </footer>
+</section>

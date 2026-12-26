@@ -1,1 +1,342 @@
-/* You can add global styles to this file, and also import other style files */
+@use '@fontsource-variable/inter/opsz.css';
+/* Drawn on the laptop and phone screens. */
+@use '@fontsource-variable/inter-tight/wght.css' as inter-tight;
+@use '@fontsource-variable/jetbrains-mono/wght.css' as jetbrains-mono;
+
+:root {
+  --gutter: max(42px, 5.5vw);
+  --ease: cubic-bezier(0.16, 1, 0.3, 1);
+
+  --ink: #f1f0ec;
+  --ink-muted: rgb(241 240 236 / 72%);
+  --accent: #6ea3f7;
+  --code-keyword: #c792ea;
+  --code-string: #c3e88d;
+  --line: rgb(241 240 236 / 28%);
+  --button: #f1f0ec;
+  --on-button: #0a0a0a;
+  --nav: rgb(10 10 12 / 80%);
+  --glass: rgb(10 10 12 / 72%);
+  --glass-line: rgb(241 240 236 / 12%);
+  --row: rgb(241 240 236 / 6%);
+  --backdrop: linear-gradient(#17152a, #2a2829 55%, #1f2025);
+
+  color-scheme: dark;
+}
+
+:root[data-theme='light'] {
+  --ink: #111113;
+  --ink-muted: rgb(17 17 19 / 78%);
+  --accent: #2450c8;
+  --code-keyword: #7a2fa8;
+  --code-string: #2f6300;
+  --line: rgb(17 17 19 / 22%);
+  --button: #111113;
+  --on-button: #f1f0ec;
+  --nav: rgb(246 246 243 / 82%);
+  --glass: rgb(246 246 243 / 72%);
+  --glass-line: rgb(17 17 19 / 10%);
+  --row: rgb(17 17 19 / 6%);
+  --backdrop: linear-gradient(#eef1f2, #d5d8d6 55%, #b2b3ad);
+
+  color-scheme: light;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  background: #1a1b20;
+  color: var(--ink);
+  font-family: 'Inter Variable', system-ui, sans-serif;
+  font-size: 16px;
+  font-optical-sizing: auto;
+  letter-spacing: -0.02em;
+  -webkit-font-smoothing: antialiased;
+}
+
+ul,
+ol {
+  list-style: none;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+button {
+  border: 0;
+  background: none;
+  color: inherit;
+  font: inherit;
+  letter-spacing: inherit;
+}
+
+strong {
+  font-weight: 600;
+}
+
+:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 4px;
+}
+
+/* The desk is fixed behind the page and the words scroll over it. */
+main {
+  position: relative;
+  z-index: 1;
+}
+
+/* Shared by every section. The desk camera frames its subject in the part of the screen the words
+   leave free, so these widths and the breakpoint below match the ones in desk/scene.js. */
+
+.section {
+  position: relative;
+  display: flex;
+  align-items: center;
+  min-height: 100svh;
+  padding: 112px calc(57% + 12px) 48px var(--gutter);
+}
+
+.copy {
+  width: 100%;
+  max-width: 475px;
+}
+
+.section--contact {
+  padding-right: 64%;
+}
+
+.section--right {
+  padding-right: var(--gutter);
+  padding-left: 64%;
+
+  .copy {
+    max-width: 439px;
+  }
+}
+
+.eyebrow {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  color: var(--accent);
+  font-size: 15px;
+  font-weight: 500;
+  line-height: 24px;
+
+  &::before {
+    content: '';
+    width: 24px;
+    height: 1.5px;
+    background: currentColor;
+  }
+}
+
+.display {
+  font-size: clamp(40px, 5vw, 96px);
+  font-weight: 500;
+  letter-spacing: -0.05em;
+  line-height: 1.01;
+}
+
+.title {
+  margin-top: 16px;
+  font-size: clamp(32px, 3.75vw, 64px);
+  font-weight: 400;
+  letter-spacing: -0.037em;
+  line-height: 1.055;
+}
+
+.rows {
+  margin-top: 20px;
+  border-top: 1px solid var(--line);
+
+  > * {
+    border-bottom: 1px solid var(--line);
+  }
+}
+
+.button {
+  display: inline-flex;
+  align-items: center;
+  gap: 11px;
+  height: 54px;
+  padding-inline: 26px;
+  border: 1px solid transparent;
+  border-radius: 999px;
+  background: var(--button);
+  color: var(--on-button);
+  font-weight: 600;
+  white-space: nowrap;
+
+  &--glass {
+    border-color: var(--glass-line);
+    background: var(--glass);
+    color: var(--ink);
+    font-weight: 500;
+  }
+}
+
+.arrow {
+  width: 12px;
+  height: 12px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.6;
+}
+
+/* A headline whose lines slide in, see core/reveal.ts. Each line is a mask around the moving text.
+   Flex, so the negative margins of neighbouring lines add up instead of collapsing. */
+.lines {
+  display: flex;
+  flex-direction: column;
+
+  > span {
+    display: block;
+    overflow: hidden;
+    /* Room for descenders and tight letter spacing inside the mask. */
+    margin: -0.12em -0.2em;
+    padding: 0.12em 0.2em;
+
+    > span {
+      display: block;
+    }
+  }
+}
+
+/* Tells you what pointing at a list does. */
+
+.hint {
+  width: fit-content;
+  margin: 16px 0 0 -12px;
+  padding: 6px 12px;
+  border-radius: 999px;
+  background: var(--glass);
+  font-size: 13px;
+  line-height: 18px;
+}
+
+/* Note above the tool you point at on the laptop. Placed by desk/scene.js. */
+
+.tool-tip {
+  position: fixed;
+  z-index: 5;
+  top: 0;
+  left: 0;
+  width: max-content;
+  max-width: min(290px, 100vw - 24px);
+  padding: 12px 16px 14px;
+  border-radius: 14px;
+  background: #fff;
+  color: #15171c;
+  font-size: 15px;
+  line-height: 1.4;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 0.16s;
+
+  &.is-on {
+    opacity: 1;
+  }
+
+  b {
+    display: block;
+    margin-bottom: 2px;
+    font-size: 17px;
+    font-weight: 600;
+  }
+
+  &::after {
+    content: '';
+    position: absolute;
+    bottom: -6px;
+    left: var(--arrow, 50%);
+    width: 14px;
+    height: 14px;
+    margin-left: -7px;
+    border-radius: 3px;
+    background: inherit;
+    transform: rotate(45deg);
+  }
+
+  &.is-below::after {
+    top: -6px;
+    bottom: auto;
+  }
+}
+
+.on-tool {
+  cursor: pointer;
+}
+
+/* Upright screens: the desk sits in the upper half and the words are read below it. */
+@media (orientation: portrait) and (max-width: 1366px), (max-width: 599px) {
+  :root {
+    --gutter: clamp(20px, 6vw, 72px);
+    /* Where the desk ends and the words begin. */
+    --top: 53svh;
+  }
+
+  .section {
+    align-items: flex-start;
+    min-height: 112svh;
+    padding: calc(var(--top) + 20px) var(--gutter) 40px;
+  }
+
+  #start,
+  .section--contact {
+    min-height: 100svh;
+  }
+
+  /* The words dissolve just before they would cross the desk. scene.js keeps --cut up to date. */
+  .copy,
+  .section--right .copy {
+    --fade: linear-gradient(
+      transparent calc(var(--cut, -99px) - 6px),
+      #000 calc(var(--cut, -99px) + 54px)
+    );
+    box-sizing: content-box;
+    max-width: 640px;
+    margin-inline: -14px;
+    padding-inline: 14px;
+    mask-image: var(--fade);
+  }
+
+  .display {
+    font-size: clamp(38px, min(11.5vw, 6.2svh), 92px);
+    line-height: 1.02;
+  }
+
+  .title {
+    margin-top: 17px;
+    font-size: clamp(32px, min(8.7vw, 5.4svh), 68px);
+    line-height: 1.044;
+  }
+
+  .rows {
+    margin-top: 13px;
+  }
+
+  .button {
+    height: 50px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    transition: none !important;
+    animation: none !important;
+  }
+}
